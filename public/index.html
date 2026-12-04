@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbearia Navalha Real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="poste" aria-hidden="true"></span>
+      <div>
+        <h1>Navalha Real</h1>
+        <p>Barbearia</p>
+      </div>
+    </div>
+    <nav class="abas" aria-label="Seções">
+      <button data-tela="atendimento" class="ativa">Atendimento</button>
+      <button data-tela="agendamento">Agendamento</button>
+      <button data-tela="catalogo">Serviços e produtos</button>
+      <button data-tela="clientes">Clientes</button>
+      <button data-tela="historico">Histórico</button>
+    </nav>
+  </header>
+  <div class="fita" aria-hidden="true"></div>
+
+  <main>
+    <!-- ATENDIMENTO -->
+    <section id="tela-atendimento" class="tela">
+      <section class="hero">
+        <div class="hero-conteudo">
+          <span class="eyebrow">NAVALHA REAL · EXPERIÊNCIA PREMIUM</span>
+          <h2>Seu estilo. Nossa assinatura.</h2>
+          <p>Mais do que um corte: cuidado em cada detalhe, atendimento de qualidade e aquele visual que combina com você.</p>
+          <button class="primario" type="button" data-ir-agendamento>Agendar meu horário <span aria-hidden="true">↗</span></button>
+          <div class="hero-selos"><span>✦ Atendimento cuidadoso</span><span>✦ Estilo e precisão</span></div>
+        </div>
+        <div class="hero-foto"><img src="assets/images (9).jfif" alt="Barbeiro realizando um corte com precisão"></div>
+      </section>
+      <div class="secao-intro"><div><span class="eyebrow">NOSSO MENU</span><h2>Serviços e produtos</h2><p>Escolha o que você precisa para completar sua experiência.</p></div><span class="tag-aberto">● Atendimento de qualidade</span></div>
+      <div class="atendimento">
+        <div>
+          <div class="filtros" id="filtros">
+            <button data-filtro="todos" class="ativa">Tudo</button>
+            <button data-filtro="servico">Serviços</button>
+            <button data-filtro="produto">Produtos</button>
+          </div>
+          <div id="vitrine" class="vitrine"></div>
+        </div>
+        <aside class="comanda">
+          <h2>Comanda</h2>
+          <div id="comanda-itens"></div>
+          <div class="total"><span>Total</span><strong id="comanda-total">R$ 0,00</strong></div>
+          <label for="comanda-cliente">Cliente</label>
+          <select id="comanda-cliente"></select>
+          <button id="fechar" class="primario cheio">Fechar comanda</button>
+          <button id="limpar" class="link">Esvaziar comanda</button>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- AGENDAMENTO -->
+    <section id="tela-agendamento" class="tela" hidden>
+      <div class="booking-layout">
+        <div class="booking-texto">
+          <span class="eyebrow">RESERVE SEU MOMENTO</span>
+          <h2>Um bom visual começa com um bom horário.</h2>
+          <p>Preencha seus dados e escolha o serviço. Vamos preparar uma mensagem para você confirmar seu horário pelo WhatsApp.</p>
+          <img src="assets/images (11).jfif" alt="Momento de atendimento na barbearia" class="booking-foto">
+          <div class="booking-beneficios"><span>✓ Atendimento atencioso</span><span>✓ Horário combinado com você</span><span>✓ Experiência feita nos detalhes</span></div>
+        </div>
+        <form id="form-agendamento" class="booking-form">
+          <h2>Solicitar agendamento</h2>
+          <p>É rapidinho — leva menos de um minuto.</p>
+          <label>Seu nome<input id="agenda-nome" required maxlength="80" placeholder="Como podemos te chamar?"></label>
+          <label>WhatsApp para contato<input id="agenda-telefone" type="tel" required maxlength="20" placeholder="(00) 00000-0000"></label>
+          <label>Serviço desejado<select id="agenda-servico" required><option value="">Selecione um serviço</option></select></label>
+          <div class="booking-dupla"><label>Data<input id="agenda-data" type="date" required></label><label>Horário<select id="agenda-hora" required><option value="">Escolha</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></label></div>
+          <label>Observação <span class="opcional">(opcional)</span><input id="agenda-obs" maxlength="180" placeholder="Ex.: preferência de corte"></label>
+          <button class="primario cheio" type="submit">Continuar pelo WhatsApp ↗</button>
+          <small>O horário só fica confirmado após a resposta da barbearia.</small>
+        </form>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="tela-catalogo" class="tela" hidden>
+      <h2>Serviços e produtos</h2>
+      <form id="form-item" class="form">
+        <input type="hidden" id="item-id">
+        <label>Tipo
+          <select id="item-tipo">
+            <option value="servico">Serviço</option>
+            <option value="produto">Produto à venda</option>
+          </select>
+        </label>
+        <label>Nome <input id="item-nome" required></label>
+        <label>Categoria <input id="item-categoria" required placeholder="Cabelo, Barba, Finalizadores…"></label>
+        <label>Preço (R$) <input id="item-preco" type="number" min="0" step="0.01" required></label>
+        <label id="rotulo-estoque">Estoque <input id="item-estoque" type="number" min="0" step="1" value="0"></label>
+        <label class="larga">Descrição <input id="item-descricao"></label>
+        <label class="larga">Foto
+          <input id="item-imagem" type="file" accept="image/*">
+        </label>
+        <img id="item-previa" class="previa" alt="" hidden>
+        <div class="acoes larga">
+          <button class="primario" type="submit" id="item-salvar">Cadastrar</button>
+          <button type="button" id="item-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <div class="rolagem"><table id="tabela-itens"></table></div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="tela-clientes" class="tela" hidden>
+      <h2>Clientes</h2>
+      <form id="form-cliente" class="form">
+        <input type="hidden" id="cliente-id">
+        <div id="campos-cliente" class="campos-cliente"></div>
+        <div class="acoes larga">
+          <button class="primario" type="submit" id="cliente-salvar">Cadastrar</button>
+          <button type="button" id="cliente-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+      <div class="rolagem"><table id="tabela-clientes"></table></div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="tela-historico" class="tela" hidden>
+      <h2>Histórico de atendimentos</h2>
+      <div class="rolagem"><table id="tabela-historico"></table></div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
